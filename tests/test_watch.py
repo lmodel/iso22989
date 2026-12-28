@@ -248,11 +248,15 @@ def test_a_page_without_the_licence_row(watch, tmp_path):
 
 
 def test_a_network_failure_still_writes_a_report(watch, tmp_path):
-    """A check that cannot reach the dataset is reported as unfinished, sets
-    attention, and leaves the other checks to run."""
-    _stub(watch, _records(), lines_error=urllib.error.URLError("Connection refused"))
+    """A check that cannot reach the dataset is reported as unfinished, exits
+    2, and leaves the other checks to run."""
+    _stub(
+        watch,
+        _records(),
+        lines_error=urllib.error.URLError(OSError("Connection refused")),
+    )
     code, text = _run(watch, tmp_path)
-    assert code == 1
+    assert code == 2
     assert (
         "**The records check could not finish: `<urlopen error Connection refused>`.**"
         in text
@@ -271,7 +275,7 @@ def test_a_cut_connection_or_short_page_could_not_finish(watch, tmp_path):
         page_error=EOFError("Compressed file ended before the end-of-stream marker"),
     )
     code, text = _run(watch, tmp_path)
-    assert code == 1
+    assert code == 2
     assert "**The records check could not finish: `IncompleteRead" in text
     assert "**The licence check could not finish: `Compressed file ended" in text
     assert "The extract holds the 3 pinned records" in text
@@ -438,3 +442,24 @@ def test_a_line_that_is_not_a_record_is_passed_over(watch, tmp_path, line):
     code, text = _run(watch, tmp_path)
     assert code == 0, text
     assert "3 of 3 pinned records are unchanged." in text
+
+
+@pytest.mark.parametrize(
+    ("err", "unanswered"),
+    [
+        (urllib.error.HTTPError("https://x.example", 403, "no", None, None), True),
+        (urllib.error.HTTPError("https://x.example", 429, "wait", None, None), True),
+        (urllib.error.HTTPError("https://x.example", 503, "busy", None, None), True),
+        (urllib.error.URLError(ConnectionRefusedError()), True),
+        (TimeoutError(), True),
+        (http.client.IncompleteRead(b""), True),
+        (urllib.error.HTTPError("https://x.example", 404, "gone", None, None), False),
+        (urllib.error.HTTPError("https://x.example", 302, "moved", None, None), False),
+        (urllib.error.URLError("refused a redirect"), False),
+        (ValueError("another shape"), False),
+        (FileNotFoundError("a pinned copy"), False),
+    ],
+)
+def test_which_failures_mean_no_answer(watch, err, unanswered):
+    """Only a source that refuses, is busy or breaks off did not answer."""
+    assert watch._unanswered(err) is unanswered
