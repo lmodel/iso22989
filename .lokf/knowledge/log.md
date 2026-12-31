@@ -1,5 +1,15 @@
 # Change Log
 
+## 2026-12-31
+
+* **Corrected**: the adapt copy drops `aic_id` for LOKF's `id`, not `ai_rmf_id`; `.lokf/schema/iso22989.yaml`'s own notes and README.md both name `aic_id`.
+* **Changed**: the mappings explanation names the nist-ai-100-1 mapping too; README.md's Mappings section now lists four targets, not three.
+* **Changed**: the classes-and-enums count moved from CHANGELOG's Unreleased section to the released 0.1.0 section; the footnote now names that section.
+* **Changed**: the knowledge sources map adds `examples`, the folder `datasets/example-data.md` already cites; the map had left it off its own list.
+* **Changed**: the schedule now fires daily and picks the repository's own weekday, not a fixed Monday; the per-weekday cron lines and the day-matching step replaced the single Monday cron.
+* **Changed**: the workflow now runs daily, not weekly; its cron moved from Mondays to every day.
+* **Changed**: the build job now picks `ktl-website/` or `website/` by which one holds a `site.toml`, rather than always building `website/`.
+
 ## 2026-11-15
 
 * **Changed**: sources and text follow the move of `.github/release` to `.release`.

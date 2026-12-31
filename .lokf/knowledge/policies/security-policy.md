@@ -14,6 +14,9 @@ generated:
 status: draft
 references:
   - https://w3id.org/lmodel/iso22989/knowledge/datasets/iso22989-linkml-schema
+verified:
+  - by: process:ktl-librarian
+    at: "2026-12-31T13:24:10Z"
 ---
 
 # Security policy

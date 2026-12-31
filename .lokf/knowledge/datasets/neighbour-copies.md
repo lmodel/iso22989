@@ -14,6 +14,9 @@ generated:
   by: process:ktl-librarian
   at: "2026-11-07T01:02:36Z"
 status: draft
+verified:
+  - by: process:ktl-librarian
+    at: "2026-12-31T13:24:10Z"
 ---
 
 # The neighbours' adapt copies

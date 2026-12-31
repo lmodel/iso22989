@@ -15,6 +15,9 @@ generated:
   by: process:ktl-librarian
   at: "2026-11-05T09:56:09Z"
 status: draft
+verified:
+  - by: process:ktl-librarian
+    at: "2026-12-31T13:24:10Z"
 ---
 
 # Semantic release (semantic-release.yml)

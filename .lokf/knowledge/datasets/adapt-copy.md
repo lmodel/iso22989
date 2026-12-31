@@ -3,7 +3,7 @@ type: Dataset
 id: https://w3id.org/lmodel/iso22989/knowledge/datasets/adapt-copy
 genre: reference
 title: The schema's adapt copy
-description: "`.lokf/schema/iso22989.yaml`, the copy `just lokf-adapt` writes from the schema so that it sits beside LOKF's `lokf.yaml`: fifteen classes rooted on `Concept`, `ai_rmf_id` dropped for LOKF's `id`, `title` and `description` folded into LOKF's, and two designators demoted."
+description: "`.lokf/schema/iso22989.yaml`, the copy `just lokf-adapt` writes from the schema so that it sits beside LOKF's `lokf.yaml`: fifteen classes rooted on `Concept`, `aic_id` dropped for LOKF's `id`, `title` and `description` folded into LOKF's, and two designators demoted."
 resource: .lokf/schema/iso22989.yaml
 derivedFrom:
   - https://w3id.org/lmodel/iso22989/knowledge/datasets/iso22989-linkml-schema
@@ -23,7 +23,7 @@ sources:
     title: the schema setting
 generated:
   by: process:ktl-librarian
-  at: "2026-11-06T21:26:57Z"
+  at: "2026-12-31T13:24:10Z"
 status: draft
 ---
 
