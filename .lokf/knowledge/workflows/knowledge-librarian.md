@@ -13,13 +13,13 @@ sources:
     title: the header comment
 generated:
   by: process:ktl-librarian
-  at: "2026-11-05T09:56:09Z"
+  at: "2026-12-31T13:24:10Z"
 status: draft
 ---
 
 # Knowledge librarian (knowledge-librarian.yaml)
 
-The workflow runs on Mondays or by hand. It never pushes to the default branch and never merges. It stays inert until `KNOWLEDGE_LIBRARIAN_ENABLED` is `true`.[^knowledge-librarian.yaml]
+The workflow's schedule fires every day, and a run goes ahead on one weekday of this repository's own: `KNOWLEDGE_LIBRARIAN_DAY` when it is set, else the one the repository's numeric ID picks. It also runs by hand. It never pushes to the default branch and never merges. It stays inert until `KNOWLEDGE_LIBRARIAN_ENABLED` is `true`.[^knowledge-librarian.yaml]
 
 Its `refresh` job runs the agent with a read-only token and no git credentials, and only its `publish` job, which runs no agent code, can push a branch and open the pull request.[^knowledge-librarian.yaml]
 

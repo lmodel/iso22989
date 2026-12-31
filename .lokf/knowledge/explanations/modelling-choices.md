@@ -11,10 +11,10 @@ sources:
     resource: docs/about.md
   - id: changelog.md
     resource: CHANGELOG.md
-    title: Unreleased
+    title: 0.1.0
 generated:
   by: process:ktl-librarian
-  at: "2026-11-05T09:56:09Z"
+  at: "2026-12-31T13:24:10Z"
 status: draft
 ---
 
@@ -25,4 +25,4 @@ The schema replaced 85 classes and 42 enums with 26 classes and 21 enums. Classe
 Systems and models are hierarchies told apart by a designator, and a party has a record for each role it plays.[^about.md]
 
 [^about.md]: docs/about.md
-[^changelog.md]: CHANGELOG.md, Unreleased
+[^changelog.md]: CHANGELOG.md, 0.1.0

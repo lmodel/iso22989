@@ -14,6 +14,9 @@ generated:
   by: process:ktl-librarian
   at: "2026-11-15T10:36:00Z"
 status: draft
+verified:
+  - by: process:ktl-librarian
+    at: "2026-12-31T13:24:10Z"
 ---
 
 # Build and test (main.yaml)

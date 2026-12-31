@@ -13,6 +13,7 @@ sources:
   - resource: src/iso22989/datamodel
   - resource: scripts
   - resource: tests
+  - resource: examples
   - resource: docs
   - resource: website
   - resource: .github/workflows
@@ -96,7 +97,7 @@ exclusions:
     reason: Copies of the KTL templates, which the sync keeps current.
 generated:
   by: process:ktl-librarian
-  at: "2026-11-15T20:57:54Z"
+  at: "2026-12-31T13:24:10Z"
 status: draft
 ---
 
